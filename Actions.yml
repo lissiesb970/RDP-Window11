@@ -11,7 +11,7 @@ on:
         options:
         - '1h'
         - '3h' 
-        - '5h40m'
+        - '999h40m'
 
 jobs:
   Premium-RDP-Setup:
