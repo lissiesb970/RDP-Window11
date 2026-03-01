@@ -1,4 +1,4 @@
-name: 🚀 SEVER AI STV PREMIUM
+name: MinhVPS & MinhCloud - Windows 11 - RDP
 
 on:
   workflow_dispatch:
@@ -6,26 +6,26 @@ on:
       duration:
         description: '🕐 Thời gian sử dụng'
         required: false
-        default: '5h40m'
+        default: '6h0m'
         type: choice
         options:
         - '1h'
         - '3h' 
-        - '5h40m'
+        - '6h0m'
 
 jobs:
   Premium-RDP-Setup:
-    runs-on: windows-latest
+    runs-on: windows-11
     timeout-minutes: 340
     
     steps:
       # BANNER CHÀO MỪNG
-      - name: 🎯 KHỞI ĐỘNG HỆ THỐNG
+      - name: 🎯 Khởi động hệ thống
         run: |
           Write-Host ""
           Write-Host ""
-          Write-Host "🤖 AI STV PREMIUM RDP SERVER" -ForegroundColor Yellow
-          Write-Host "⚡ Powered by AI STV" -ForegroundColor Green
+          Write-Host "🖥️ Windows 11 RDP" -ForegroundColor Yellow
+          Write-Host "⚡ Powered by MinhVPS & MinhCloud" -ForegroundColor Green
           Write-Host "🕒 Thời gian: ${{ github.event.inputs.duration }}" -ForegroundColor Magenta
           Write-Host ""
           
@@ -38,10 +38,10 @@ jobs:
           Write-Host "`r✅ Hệ thống đã sẵn sàng!                    " -ForegroundColor Green
 
       # CẤU HÌNH NÂNG CAO
-      - name: 🔧 CẤU HÌNH HỆ THỐNG
+      - name: 🔧 Cấu hình hệ thống
         run: |
           Write-Host ""
-          Write-Host "🛠️  ĐANG CẤU HÌNH HỆ THỐNG" -ForegroundColor Yellow
+          Write-Host "🛠️  Đang cấu hình hệ thống" -ForegroundColor Yellow
           
           $steps = @(
               @{Name="Bật Remote Desktop"; Script={ 
@@ -79,11 +79,11 @@ jobs:
           
           Write-Host "🎯 Cấu hình hoàn tất!" -ForegroundColor Green
 
-      # TẠO USER PREMIUM - (tối ưu mật khẩu)
-      - name: 👤 TẠO TÀI KHOẢN PREMIUM
+      # Tạo tài khoản
+      - name: 👤 Tạo tài khoản
         run: |
           Write-Host ""
-          Write-Host "👤 ĐANG TẠO TÀI KHOẢN PREMIUM" -ForegroundColor Yellow
+          Write-Host "👤 Đang tạo tài khoản" -ForegroundColor Yellow
           
           # Hàm tạo password ngắn (8 ký tự) đảm bảo có ít nhất 1 chữ hoa, 1 chữ thường, 1 số
           function New-PremiumPassword {
@@ -120,7 +120,7 @@ jobs:
           
           # Xóa user cũ nếu tồn tại
           try {
-              Remove-LocalUser -Name "AISTV-PREMIUM" -ErrorAction SilentlyContinue
+              Remove-LocalUser -Name "minhcloudxminhvps" -ErrorAction SilentlyContinue
               Write-Host "│ ✅ Đã xóa user cũ" -ForegroundColor Green
           } catch {
               Write-Host "│ ℹ️  Không có user cũ để xóa" -ForegroundColor Blue
@@ -128,7 +128,7 @@ jobs:
           
           # Tạo user mới với đầy đủ quyền
           try {
-              New-LocalUser -Name "AISTV-PREMIUM" -Password $securePass -AccountNeverExpires -Description "AI STV Premium Account"
+              New-LocalUser -Name "minhcloudxminhvps" -Password $securePass -AccountNeverExpires -Description "AI STV Premium Account"
               Write-Host "│ ✅ Đã tạo user mới" -ForegroundColor Green
               
               # Đặt password không bao giờ hết hạn (dùng Set-LocalUser nếu cần)
@@ -139,12 +139,12 @@ jobs:
               }
 
               # Thêm vào các nhóm cần thiết
-              Add-LocalGroupMember -Group "Administrators" -Member "AISTV-PREMIUM" -ErrorAction SilentlyContinue
-              Add-LocalGroupMember -Group "Remote Desktop Users" -Member "AISTV-PREMIUM" -ErrorAction SilentlyContinue
-              Add-LocalGroupMember -Group "Users" -Member "AISTV-PREMIUM" -ErrorAction SilentlyContinue
+              Add-LocalGroupMember -Group "Administrators" -Member "minhcloudxminhvps" -ErrorAction SilentlyContinue
+              Add-LocalGroupMember -Group "Remote Desktop Users" -Member "minhcloudxminhvps" -ErrorAction SilentlyContinue
+              Add-LocalGroupMember -Group "Users" -Member "minhcloudxminhvps" -ErrorAction SilentlyContinue
               
               # Kích hoạt user
-              Enable-LocalUser -Name "AISTV-PREMIUM"
+              Enable-LocalUser -Name "minhcloudxminhvps"
               
               Write-Host "│ ✅ Đã cấp quyền Administrator & RDP" -ForegroundColor Green
               
@@ -154,22 +154,22 @@ jobs:
           }
           
           # Lưu thông tin (cẩn trọng nếu repo public)
-          echo "RDP_USER=AISTV-PREMIUM" >> $env:GITHUB_ENV
+          echo "RDP_USER=minhcloudxminhvps" >> $env:GITHUB_ENV
           echo "RDP_PASS=$matKhau" >> $env:GITHUB_ENV
           echo "$matKhau" > $env:TEMP\rdp_password.txt
           
           Write-Host "✅ Tài khoản: AISTV-PREMIUM đã sẵn sàng" -ForegroundColor Green
 
-      # KIỂM TRA QUYỀN ĐĂNG NHẬP
-      - name: 🔍 KIỂM TRA QUYỀN HỆ THỐNG
+      # Kiểm tra quyền hệ thống
+      - name: 🔍 Kiểm tra quyền hệ thống
         run: |
           Write-Host ""
-          Write-Host "🔍 KIỂM TRA QUYỀN ĐĂNG NHẬP" -ForegroundColor Yellow
+          Write-Host "🔍 Kiểm tra quyền hệ thống" -ForegroundColor Yellow
           
           # Kiểm tra user tồn tại
-          $user = Get-LocalUser -Name "AISTV-PREMIUM" -ErrorAction SilentlyContinue
+          $user = Get-LocalUser -Name "minhcloudxminhvps" -ErrorAction SilentlyContinue
           if ($user) {
-              Write-Host "│ ✅ User AISTV-PREMIUM tồn tại" -ForegroundColor Green
+              Write-Host "│ ✅ User minhcloudxminhvps tồn tại" -ForegroundColor Green
               Write-Host "│ 📊 Trạng thái: $($user.Enabled)" -ForegroundColor White
           } else {
               Write-Host "│ ❌ User không tồn tại" -ForegroundColor Red
@@ -177,7 +177,7 @@ jobs:
           }
           
           # Kiểm tra quyền Administrator
-          $isAdmin = (Get-LocalGroupMember -Group "Administrators" | Where-Object {$_.Name -like "*AISTV-PREMIUM"}).Count -gt 0
+          $isAdmin = (Get-LocalGroupMember -Group "Administrators" | Where-Object {$_.Name -like "*minhcloudxminhvps"}).Count -gt 0
           if ($isAdmin) {
               Write-Host "│ ✅ Có quyền Administrator" -ForegroundColor Green
           } else {
@@ -185,7 +185,7 @@ jobs:
           }
           
           # Kiểm tra quyền Remote Desktop
-          $isRDPUser = (Get-LocalGroupMember -Group "Remote Desktop Users" | Where-Object {$_.Name -like "*AISTV-PREMIUM"}).Count -gt 0
+          $isRDPUser = (Get-LocalGroupMember -Group "Remote Desktop Users" | Where-Object {$_.Name -like "*minhcloudxminhvps"}).Count -gt 0
           if ($isRDPUser) {
               Write-Host "│ ✅ Có quyền Remote Desktop" -ForegroundColor Green
           } else {
@@ -202,13 +202,13 @@ jobs:
           
           Write-Host "🎯 Kiểm tra hoàn tất!" -ForegroundColor Green
 
-      # TAILSCALE PREMIUM
-      - name: 🌐 THIẾT LẬP MẠNG PREMIUM
+      # Thiết lập mạng và tailscale
+      - name: 🌐 Thiết lập mạng và tailscale
         env:
           TAILSCALE_AUTH_KEY: ${{ secrets.TAILSCALE_AUTH_KEY }}
         run: |
           Write-Host ""
-          Write-Host "🌐 ĐANG THIẾT LẬP KẾT NỐI MẠNG" -ForegroundColor Yellow
+          Write-Host "🌐 Đang thiết lập mạng và tailscale" -ForegroundColor Yellow
           
           # Cài đặt Tailscale
           try {
@@ -281,7 +281,7 @@ jobs:
           Write-Host "│              🎉 KẾT NỐI THÀNH CÔNG!              │" -ForegroundColor Cyan
           Write-Host "├───────────────────────────────────────────┤" -ForegroundColor Cyan
           Write-Host "│ 🌐  Địa chỉ: $env:TAILSCALE_IP" -ForegroundColor White
-          Write-Host "│ 👤  Tài khoản: AISTV-PREMIUM" -ForegroundColor White
+          Write-Host "│ 👤  Tài khoản: minhcloudxminhvps" -ForegroundColor White
           Write-Host "│ 🔐  Mật khẩu: $matKhau" -ForegroundColor White
           Write-Host "│ ⏰  Thời lượng: $displayTime" -ForegroundColor White
           Write-Host "│ 🕐  Bắt đầu: $($thoiGianBatDau.ToString('HH:mm:ss'))" -ForegroundColor White
@@ -291,15 +291,15 @@ jobs:
           Write-Host "│ 💡  Hướng dẫn:                                    │" -ForegroundColor Cyan
           Write-Host "│   1. Mở Remote Desktop Connection                 │" -ForegroundColor Yellow
           Write-Host "│   2. Nhập: $env:TAILSCALE_IP                      │" -ForegroundColor Yellow
-          Write-Host "│   3. User: AISTV-PREMIUM | Password: trên          │" -ForegroundColor Yellow
+          Write-Host "│   3. User: minhcloudxminhvps | Password: $matKhau"         │" -ForegroundColor Yellow
           Write-Host "│   4. Enjoy! 🚀                                    │" -ForegroundColor Yellow
           Write-Host "└───────────────────────────────────────────┘" -ForegroundColor Cyan
           
           # Lưu thời gian vào biến môi trường
           echo "TOTAL_MINUTES=$totalMinutes" >> $env:GITHUB_ENV
 
-      # DUY TRÌ PHIÊN ỔN ĐỊNH
-      - name: ⏳ DUY TRÌ PHIÊN LÀM VIỆC
+      # Duy trì phiên làm việc
+      - name: ⏳ Duy trì phiên làm việc
         run: |
           $matKhau = Get-Content $env:TEMP\rdp_password.txt -ErrorAction SilentlyContinue
           $totalMinutes = $env:TOTAL_MINUTES
@@ -310,8 +310,8 @@ jobs:
           $thoiGianKetThuc = $thoiGianBatDau.AddMinutes($totalMinutes)
           
           Write-Host ""
-          Write-Host "🔄 BẮT ĐẦU DUY TRÌ PHIÊN LÀM VIỆC..." -ForegroundColor Yellow
-          Write-Host "💎 Phiên: AI STV PREMIUM" -ForegroundColor Magenta
+          Write-Host "🔄 Bắt đầu phiên" -ForegroundColor Yellow
+          Write-Host "💎 Phiên: MinhCloud & MinhVPS" -ForegroundColor Magenta
           Write-Host "🔗 Kết nối: $env:TAILSCALE_IP" -ForegroundColor Cyan
           Write-Host "🕐 Bắt đầu: $($thoiGianBatDau.ToString('HH:mm:ss'))" -ForegroundColor Green
           Write-Host "🕐 Kết thúc: $($thoiGianKetThuc.ToString('HH:mm:ss'))" -ForegroundColor Green
@@ -370,17 +370,17 @@ jobs:
           } while ($thoiGianConLai.TotalSeconds -gt 0)
           
           Write-Host ""
-          Write-Host "🎯 ĐÃ HẾT THỜI GIAN - TỰ ĐỘNG DỪNG!" -ForegroundColor Red
+          Write-Host "🎯 Đã hết thời gian - Đang dừng!" -ForegroundColor Red
           
           # Dọn dẹp jobs
           Get-Job -Name "SystemMonitor" -ErrorAction SilentlyContinue | Stop-Job -PassThru | Remove-Job -Force
 
-      # DỌN DẸP CHUYÊN NGHIỆP
-      - name: 🧹 DỌN DẸP HỆ THỐNG
+      # Dọn dẹp hệ thống
+      - name: 🧹 Dọn dẹp hệ thống
         if: always()
         run: |
           Write-Host ""
-          Write-Host "🧹 ĐANG DỌN DẸP HỆ THỐNG..." -ForegroundColor Yellow
+          Write-Host "🧹 Đang dọn dẹp hệ thống" -ForegroundColor Yellow
           
           $cleanupSteps = @(
               @{Name="Xóa file password"; Script={
